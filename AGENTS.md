@@ -1,0 +1,5 @@
+# Agent instructions
+
+Follow [central Mad Mallard standards](https://github.com/drakeg/madmallard-repository-standards) and project-specific [development](docs/DEVELOPMENT.md) and [coding standards](docs/CODING_STANDARDS.md). Read the sprint plan and backlog before editing. Use feature branches and PRs; formal review is optional where branch protections permit. Build, deploy locally, test, fix, redeploy and continue the next ready task. Keep documentation current. Never claim unverified results, expose secrets, or incur costs without authorization. Commercialization is a goal, not a gate. Preserve existing data and project independence.
+
+Maintain README badges immediately below the H1; verify versions against manifests and workflows, use dynamic CI/license/activity badges, and update them in the same PR as stack changes. Use the central badge audit/generator when available and review its output before committing. Initial admin setup uses Django createsuperuser in a trusted operator shell, not public admin registration.
