@@ -1,7 +1,7 @@
+# Solar Power Website
 
-[![License](https://img.shields.io/github/license/drakeg/solarpower_project)](https://github.com/drakeg/solarpower_project/blob/main/LICENSE)
-
-Solar Web Site
+[![Python](https://img.shields.io/badge/Python-3.12%20%7C%203.13%20CI-3776AB?logo=python&logoColor=white)](https://github.com/drakeg/solarpower_project/actions/workflows/pylint.yml) [![Django](https://img.shields.io/badge/Django-6.1.3-092E20?logo=django)](https://github.com/drakeg/solarpower_project/blob/main/requirements.txt) [![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://github.com/drakeg/solarpower_project/blob/main/compose.yaml)
+[![CI](https://github.com/drakeg/solarpower_project/actions/workflows/pylint.yml/badge.svg?branch=main)](https://github.com/drakeg/solarpower_project/actions/workflows/pylint.yml) [![License](https://img.shields.io/github/license/drakeg/solarpower_project)](https://github.com/drakeg/solarpower_project/blob/main/LICENSE) [![Issues](https://img.shields.io/github/issues/drakeg/solarpower_project)](https://github.com/drakeg/solarpower_project/issues) [![Pull requests](https://img.shields.io/github/issues-pr/drakeg/solarpower_project)](https://github.com/drakeg/solarpower_project/pulls)
 
 This is my attempt to pull in several resources regarding Solar power in homes, tiny homes, RVs, campers, etc.  It will include resources such as calculators, product links, reviews, a forum for help, and a blog (mostly detailing my current testing of a small solar setup).
 
@@ -108,3 +108,9 @@ Project development conventions and roadmap are maintained in:
 - `docs/CALCULATOR_GUIDE.md` — calculator formulas, unit conventions, examples, and planning limitations.
 
 These documents are intended to remain current as part of normal feature and maintenance PRs.
+
+## Repository standards
+
+See [AGENTS.md](AGENTS.md), [CONTRIBUTING.md](CONTRIBUTING.md), [BACKLOG.md](BACKLOG.md), and [RELEASES.md](RELEASES.md).
+
+For trusted LAN testing, add the host LAN address to `ALLOWED_HOSTS` and allow the configured host port through the local firewall. Do not expose the Django development server to the public internet. Create the initial administrator using `docker compose exec web python manage.py createsuperuser`; never ship default credentials.
