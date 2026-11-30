@@ -547,3 +547,51 @@ class CrossCalculatorRegressionTests(TestCase):
         self.assertEqual(result['required_usable_battery_wh'], Decimal('0'))
         self.assertEqual(result['required_nominal_battery_wh'], Decimal('0'))
         self.assertEqual(result['required_battery_ah'], Decimal('0'))
+
+
+class CalculatorPresentationTests(TestCase):
+    def test_single_calculator_fields_have_explicit_labels_and_help(self):
+        for route in (
+            'solar_savings_calculator', 'solar_system_sizing_calculator',
+            'load_estimator', 'inverter_sizing_calculator',
+        ):
+            with self.subTest(route=route):
+                response = self.client.get(reverse(f'calculators:{route}'))
+                self.assertEqual(response.status_code, 200)
+                for field in response.context['form']:
+                    self.assertContains(response, f'for="{field.id_for_label}"')
+                    if field.help_text:
+                        self.assertContains(response, f'id="{field.auto_id}_helptext"')
+
+    def test_invalid_calculators_display_errors_without_results(self):
+        for route, result_id in (
+            ('solar_savings_calculator', 'savings-results-title'),
+            ('solar_system_sizing_calculator', 'sizing-results-title'),
+            ('load_estimator', 'load-results-title'),
+            ('inverter_sizing_calculator', 'inverter-results-title'),
+        ):
+            with self.subTest(route=route):
+                response = self.client.post(reverse(f'calculators:{route}'), {})
+                self.assertEqual(response.status_code, 200)
+                self.assertFalse(response.context['form'].is_valid())
+                self.assertContains(response, 'role="alert"')
+                self.assertNotContains(response, f'id="{result_id}"')
+
+    def test_worksheet_labels_and_management_errors_are_rendered(self):
+        url = reverse('calculators:load_worksheet')
+        response = self.client.get(url)
+        for form in response.context['formset']:
+            for field in form.visible_fields():
+                self.assertContains(response, f'for="{field.id_for_label}"')
+        invalid = self.client.post(url, {})
+        self.assertTrue(invalid.context['formset'].non_form_errors())
+        self.assertContains(invalid, 'role="alert"')
+        self.assertNotContains(invalid, 'id="worksheet-results-title"')
+
+    def test_sizing_handoff_prefills_energy(self):
+        response = self.client.get(
+            reverse('calculators:solar_system_sizing_calculator'),
+            {'daily_energy_use': '1240'},
+        )
+        self.assertEqual(response.context['form']['daily_energy_use'].value(), '1240')
+        self.assertContains(response, 'value="1240"')
