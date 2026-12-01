@@ -595,3 +595,28 @@ class CalculatorPresentationTests(TestCase):
         )
         self.assertEqual(response.context['form']['daily_energy_use'].value(), '1240')
         self.assertContains(response, 'value="1240"')
+
+
+class WorksheetExpansionTests(TestCase):
+    def test_empty_row_template_and_add_control_are_rendered(self):
+        response = self.client.get(reverse('calculators:load_worksheet'))
+        self.assertContains(response, 'id="worksheet-empty-row"')
+        self.assertContains(response, 'name="form-__prefix__-watts"')
+        self.assertContains(response, 'for="id_form-__prefix__-watts"')
+        self.assertContains(response, 'id="worksheet-add-row"')
+        self.assertContains(response, 'load-worksheet.js')
+        self.assertEqual(len(response.context['formset'].forms), 5)
+
+    def test_expanded_rows_are_retained_on_validation_failure(self):
+        data = {
+            'form-TOTAL_FORMS': '6', 'form-INITIAL_FORMS': '0',
+            'form-MIN_NUM_FORMS': '0', 'form-MAX_NUM_FORMS': '20',
+            'form-5-appliance_name': 'Refrigerator',
+            'form-5-watts': '100', 'form-5-quantity': '1',
+            'form-5-hours_per_day': '25',
+        }
+        response = self.client.post(reverse('calculators:load_worksheet'), data)
+        self.assertEqual(len(response.context['formset'].forms), 6)
+        self.assertFalse(response.context['formset'].is_valid())
+        self.assertContains(response, 'value="Refrigerator"')
+        self.assertIsNone(response.context['total_daily_wh'])
