@@ -224,6 +224,7 @@ Backlog (in priority order):
 3. Standardize calculator styling and accessible input guidance.
 4. Add regression coverage for results, errors, and worksheet-to-sizing handoff.
 5. Verify responsive layout, full Docker tests, and CI before closing the sprint.
+6. Enable dynamic worksheet expansion to the existing 20-row limit; verify browser behavior and validation before acceptance.
 
 Definition of Done: accessible labeled controls, understandable units, clear results and assumptions, unchanged calculation behavior, regression tests, and green CI.
 
