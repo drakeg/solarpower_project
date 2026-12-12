@@ -152,3 +152,19 @@ body { background:var(--cream); color:var(--ink); font-family:system-ui,-apple-s
 .worksheet-table input { width:100%; min-width:0; padding:.65rem .7rem; border:1px solid #cdd9ce; border-radius:8px; }
 .worksheet-table input:focus { outline:2px solid #7ba889; outline-offset:1px; }
 .worksheet-table .errorlist { padding-left:1rem; margin:.4rem 0 0; }
+
+/* Printable sizing estimate: retain inputs, results and limitations. */
+.sizing-input-summary { display:grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap:.35rem 1rem; }
+.sizing-input-summary dd { margin:0; overflow-wrap:anywhere; }
+@media print {
+  body:has(.has-sizing-estimate) .solar-navbar,
+  body:has(.has-sizing-estimate) .sticky-footer,
+  body:has(.has-sizing-estimate) .visually-hidden-focusable,
+  .has-sizing-estimate .calculator-layout,
+  .has-sizing-estimate .print-estimate-action { display:none !important; }
+  .has-sizing-estimate { margin:0; color:#000; }
+  .has-sizing-estimate .calculator-results { border:0; padding:0; margin:0; }
+  .has-sizing-estimate .calculator-metric { background:transparent; border:1px solid #aaa; break-inside:avoid; }
+  .has-sizing-estimate .calculator-heading h1 { font-size:24pt; }
+  .has-sizing-estimate .calculator-results p { color:#000; }
+}

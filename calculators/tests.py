@@ -620,3 +620,22 @@ class WorksheetExpansionTests(TestCase):
         self.assertFalse(response.context['formset'].is_valid())
         self.assertContains(response, 'value="Refrigerator"')
         self.assertIsNone(response.context['total_daily_wh'])
+
+
+class PrintableSizingEstimateTests(TestCase):
+    def test_valid_estimate_contains_inputs_and_print_control(self):
+        response = self.client.post(reverse('calculators:solar_system_sizing_calculator'), {
+            'daily_energy_use': '2400', 'peak_sun_hours': '5',
+            'system_efficiency': '80', 'autonomy_days': '2',
+            'battery_voltage': '24', 'usable_battery_percent': '75',
+        })
+        self.assertTrue(response.context['form'].is_valid())
+        self.assertContains(response, 'id="print-sizing-estimate"')
+        self.assertContains(response, 'Design inputs')
+        self.assertContains(response, '<dd>2400</dd>')
+        self.assertContains(response, 'Calculation Assumptions')
+
+    def test_invalid_estimate_has_no_print_control(self):
+        response = self.client.post(reverse('calculators:solar_system_sizing_calculator'), {})
+        self.assertNotContains(response, 'id="print-sizing-estimate"')
+        self.assertNotContains(response, 'Design inputs')
