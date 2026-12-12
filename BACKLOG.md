@@ -7,7 +7,7 @@
 
 ## Sprint 11 — proposed
 - Improve worksheet row management up to the existing 20-load limit.
-- Explore printable/shareable solar estimates for RV solar installers and small off-grid contractors; avoid collecting personal data unnecessarily.
+- Implement browser-printable sizing estimates (inputs, results and limitations); verify print preview and PDF output. Explore shareable solar estimates for RV solar installers and small off-grid contractors; avoid collecting personal data unnecessarily.
 - Document and test first-install administrator setup and recovery.
 
 ## Commercial hypothesis
