@@ -76,6 +76,9 @@ def load_worksheet(request):
                 result = calculate_daily_load(form.cleaned_data)
                 load_results.append({
                     'name': form.cleaned_data['appliance_name'],
+                    'watts': form.cleaned_data['watts'],
+                    'quantity': form.cleaned_data['quantity'],
+                    'hours_per_day': form.cleaned_data['hours_per_day'],
                     **result,
                 })
                 total_daily_wh += result['daily_wh']
