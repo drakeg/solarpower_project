@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
-<div class="calculator-page">
+<div class="calculator-page sizing-estimate-page{% if sizing_result %} has-sizing-estimate{% endif %}">
   <header class="calculator-heading">
     <span class="section-kicker">SOLAR PLANNING / SYSTEM DESIGN</span>
     <h1>Size your solar system</h1>
@@ -40,6 +41,14 @@
   </div>
 {% if sizing_result %}
 <section class="calculator-results" aria-labelledby="sizing-results-title"><span class="section-kicker">YOUR ESTIMATE</span><h2 id="sizing-results-title">Estimated system requirements</h2>
+<p class="print-estimate-action"><button type="button" class="btn btn-outline-secondary" id="print-sizing-estimate" hidden>Print / save estimate as PDF</button></p>
+<script src="{% static 'js/print-sizing-estimate.js' %}" defer></script>
+<h3>Design inputs</h3>
+<dl class="sizing-input-summary">
+{% for field in form %}
+<dt>{{ field.label }}</dt><dd>{{ field.value }}</dd>
+{% endfor %}
+</dl>
 <div class="calculator-metrics">
     <div class="calculator-metric"><span>Solar array</span> <strong>{{ sizing_result.required_array_watts|floatformat:0 }} W</strong></div>
     <div class="calculator-metric"><span>Usable battery energy</span> <strong>{{ sizing_result.required_usable_battery_wh|floatformat:0 }} Wh</strong></div>
