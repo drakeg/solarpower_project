@@ -639,3 +639,29 @@ class PrintableSizingEstimateTests(TestCase):
         response = self.client.post(reverse('calculators:solar_system_sizing_calculator'), {})
         self.assertNotContains(response, 'id="print-sizing-estimate"')
         self.assertNotContains(response, 'Design inputs')
+
+
+class PrintableWorksheetTests(TestCase):
+    def test_report_includes_original_inputs_and_print_action(self):
+        response = self.client.post(reverse('calculators:load_worksheet'), {
+            'form-TOTAL_FORMS': '1', 'form-INITIAL_FORMS': '0',
+            'form-MIN_NUM_FORMS': '0', 'form-MAX_NUM_FORMS': '20',
+            'form-0-appliance_name': 'Laptop', 'form-0-watts': '65',
+            'form-0-quantity': '2', 'form-0-hours_per_day': '8',
+        })
+        self.assertEqual(response.context['total_daily_wh'], Decimal('1040'))
+        self.assertContains(response, 'id="print-load-worksheet"')
+        self.assertContains(response, '<td>65</td>')
+        self.assertContains(response, '<td>2</td>')
+        self.assertContains(response, '<td>8</td>')
+        self.assertContains(response, 'daily_energy_use=1040')
+
+    def test_empty_or_invalid_worksheet_has_no_print_action(self):
+        url = reverse('calculators:load_worksheet')
+        self.assertNotContains(self.client.get(url), 'id="print-load-worksheet"')
+        self.assertNotContains(self.client.post(url, {}), 'id="print-load-worksheet"')
+        blank = self.client.post(url, {
+            'form-TOTAL_FORMS': '1', 'form-INITIAL_FORMS': '0',
+            'form-MIN_NUM_FORMS': '0', 'form-MAX_NUM_FORMS': '20',
+        })
+        self.assertNotContains(blank, 'id="print-load-worksheet"')
