@@ -168,3 +168,22 @@ body { background:var(--cream); color:var(--ink); font-family:system-ui,-apple-s
   .has-sizing-estimate .calculator-heading h1 { font-size:24pt; }
   .has-sizing-estimate .calculator-results p { color:#000; }
 }
+
+/* Printable daily load inventory. */
+@media print {
+  body:has(.has-worksheet-estimate) .solar-navbar,
+  body:has(.has-worksheet-estimate) .sticky-footer,
+  body:has(.has-worksheet-estimate) .visually-hidden-focusable,
+  .has-worksheet-estimate .calculator-card,
+  .has-worksheet-estimate .print-estimate-action,
+  .has-worksheet-estimate .worksheet-sizing-action,
+  .has-worksheet-estimate .calculator-guide-link { display:none !important; }
+  .has-worksheet-estimate { margin:0; color:#000; }
+  .has-worksheet-estimate .calculator-results { border:0; padding:0; margin:0; }
+  .has-worksheet-estimate .calculator-heading h1 { font-size:24pt; }
+  .has-worksheet-estimate .table-responsive { overflow:visible; }
+  .worksheet-results-table { width:100%; font-size:10pt; }
+  .worksheet-results-table tr { break-inside:avoid; }
+  .worksheet-results-table thead { display:table-header-group; }
+  .worksheet-results-table td:first-child { overflow-wrap:anywhere; }
+}
