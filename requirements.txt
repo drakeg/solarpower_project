@@ -1,4 +1,4 @@
-asgiref==3.13.0
+asgiref==3.14.0
 breadability==0.1.21
 certifi==2026.11.20
 chardet==7.7.0
