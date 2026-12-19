@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block content %}
-<div class="calculator-page">
+<div class="calculator-page{% if load_results %} has-worksheet-estimate{% endif %}">
 <header class="calculator-heading"><span class="section-kicker">SOLAR PLANNING / DAILY LOADS</span><h1>Build your daily load profile</h1><p>Estimate how much energy your appliances consume in a typical day, then carry the total directly into solar system sizing.</p></header>
 <section class="calculator-card" aria-labelledby="worksheet-title">
 <h2 id="worksheet-title">Appliances and daily usage</h2>
@@ -41,12 +41,19 @@
 </section>
 {% if total_daily_wh != None %}
 <section class="calculator-results" aria-labelledby="worksheet-results-title"><span class="section-kicker">YOUR ESTIMATE</span><h2 id="worksheet-results-title">Daily load profile</h2>
-<div class="table-responsive"><table class="table">
-    <thead><tr><th>Load</th><th>Wh/day</th><th>kWh/day</th></tr></thead>
+{% if load_results %}
+<p class="print-estimate-action"><button type="button" class="btn btn-outline-secondary" id="print-load-worksheet" hidden>Print / save worksheet as PDF</button></p>
+<script src="{% static 'js/print-load-worksheet.js' %}" defer></script>
+{% endif %}
+<div class="table-responsive"><table class="table worksheet-results-table">
+    <thead><tr><th scope="col">Load</th><th scope="col">Watts</th><th scope="col">Quantity</th><th scope="col">Hours/day</th><th scope="col">Wh/day</th><th scope="col">kWh/day</th></tr></thead>
     <tbody>
         {% for load in load_results %}
         <tr>
             <td>{{ load.name }}</td>
+            <td>{{ load.watts }}</td>
+            <td>{{ load.quantity }}</td>
+            <td>{{ load.hours_per_day }}</td>
             <td>{{ load.daily_wh|floatformat:1 }}</td>
             <td>{{ load.daily_kwh|floatformat:3 }}</td>
         </tr>
@@ -54,17 +61,18 @@
     </tbody>
     <tfoot>
         <tr>
-            <th>Total</th>
+            <th colspan="4" scope="row">Total</th>
             <th>{{ total_daily_wh|floatformat:1 }} Wh/day</th>
             <th>{{ total_daily_kwh|floatformat:3 }} kWh/day</th>
         </tr>
     </tfoot>
 </table></div>
 {% if total_daily_wh > 0 %}
-<p><a class="btn btn-success" href="{% url 'calculators:solar_system_sizing_calculator' %}?daily_energy_use={{ total_daily_wh }}">Size a solar system for this load</a></p>
+<p class="worksheet-sizing-action"><a class="btn btn-success" href="{% url 'calculators:solar_system_sizing_calculator' %}?daily_energy_use={{ total_daily_wh }}">Size a solar system for this load</a></p>
 {% else %}
 <p>Add at least one load with nonzero daily energy use before sizing a system.</p>
 {% endif %}
+<p>Planning estimate based on running watts × quantity × daily runtime. Actual consumption varies with operating conditions and equipment efficiency.</p>
 </section>
 {% endif %}
 <p class="calculator-guide-link"><a href="https://github.com/drakeg/solarpower_project/blob/main/docs/CALCULATOR_GUIDE.md" target="_blank" rel="noopener noreferrer">Read calculator methods and limitations ↗</a></p>
